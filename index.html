@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carnet de pole</title>
+<meta name="claude:search" content="Carnet de pole dance : une liste de figures (spins, inversions, montées…) à marquer à apprendre, en cours ou maîtrisées, un journal des entraînements et un créateur d'enchaînements. Couleurs framboise et blanc, titres élégants. Ressemble à un tracker de progression ou un carnet d'entraînement sportif. Une fois installée sur l'écran d'accueil, elle marche sans réseau.">
+<meta name="theme-color" content="#b3175f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pole">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--c1:#b3175f;--on1:#fff;--bg:light-dark(#ffffff,#150d11);--ink:light-dark(#1d1418,#f6eef1);--mute:light-dark(#6d5f65,#b3a3aa);--line:light-dark(#efe3e8,#33242b);--card:light-dark(#fbf3f6,#21151b);--tint:light-dark(#f8dbe7,#3a1d2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1418;--mute:#6d5f65;--line:#efe3e8;--card:#fbf3f6;--tint:#f8dbe7}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+header{background:var(--c1);color:var(--on1);padding:max(16px,env(safe-area-inset-top)) max(16px,4vw,env(safe-area-inset-right)) 0 max(16px,4vw,env(safe-area-inset-left));position:relative;overflow:hidden}
+.top{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.top h1{font-size:clamp(32px,7vw,48px)}
+.top p{margin:4px 0 0;opacity:.9}
+.ring{width:96px;height:96px}
+.ring text{font:700 26px "Bodoni Moda",Georgia,serif;fill:currentColor;text-anchor:middle}
+.ring .s{font:600 11px Manrope,sans-serif}
+.pole{position:absolute;right:140px;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#ffffff55,#ffffffcc 40%,#ffffff44 70%,#ffffff88);opacity:.5}
+@media(max-width:640px){.pole{display:none}}
+@media(max-width:420px){nav button{padding:12px 8px;font-size:14px}}
+nav{display:flex;gap:2px;max-width:1000px;margin:16px auto 0;overflow-x:auto}
+nav button{flex:1 0 auto;border:0;background:transparent;color:inherit;font:700 15px Manrope,sans-serif;padding:12px 12px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1000px;margin:0 auto;padding:18px max(16px,4vw) max(48px,env(safe-area-inset-bottom))}
+.panel{background:var(--card);border-radius:18px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:28px;margin-bottom:6px}
+.mute{color:var(--mute);font-size:14px}
+.cats{display:grid;gap:8px;margin-top:10px}
+.cat{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.cat i{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex}
+.cat i span{background:var(--c1)}.cat i span.h{background:color-mix(in srgb,var(--c1) 40%,var(--bg))}
+.cat em{font-style:normal;text-align:right;font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c1)}
+.legend span.h::before{background:color-mix(in srgb,var(--c1) 40%,var(--bg))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--c1);background:var(--c1);color:var(--on1)}
+input[type=text],input[type=search],input[type=number],input[type=date],select,textarea{width:100%;font:16px Manrope,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:80px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.fig{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.fig li{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.fig li.s2{border-color:var(--c1)}
+.fh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.fh b{font-size:17px}
+.fh small{display:block;color:var(--mute);font-size:13px}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--mute);font:700 13px Manrope,sans-serif;padding:0 10px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--c1);color:var(--on1)}
+.seg button.m[aria-pressed=true]{background:color-mix(in srgb,var(--c1) 40%,var(--bg));color:var(--ink)}
+@media(max-width:480px){.fh{grid-template-columns:minmax(0,1fr)}.seg{justify-self:stretch}.seg button{flex:1}}
+.more{margin-top:8px;display:grid;gap:8px}
+.link{border:0;background:none;color:var(--c1);font:700 14px Manrope,sans-serif;cursor:pointer;padding:8px 0;min-height:36px}
+.btn{min-height:46px;border:0;border-radius:12px;padding:0 18px;font:700 16px Manrope,sans-serif;cursor:pointer;background:var(--line);color:var(--ink)}
+.btn.main{background:var(--c1);color:var(--on1)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.stats b{display:block;font:700 34px/1.1 "Bodoni Moda",Georgia,serif;color:var(--c1)}
+.log{list-style:none;padding:0;margin:0}
+.log li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.log small{color:var(--mute)}
+.x{border:0;background:none;color:var(--mute);font-size:22px;min-width:44px;min-height:44px;cursor:pointer;align-self:start}
+.steps{list-style:none;counter-reset:n;padding:0;margin:10px 0;display:grid;gap:6px}
+.steps li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:6px 6px 6px 8px}
+.steps li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--c1);color:var(--on1);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps .ctl{display:flex}
+.steps .ctl button{border:0;background:none;color:var(--mute);min-width:36px;min-height:40px;font-size:18px;cursor:pointer}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:46px;height:46px;border-radius:50%;border:3px solid var(--bg);outline:2px solid var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{outline:3px solid var(--ink)}
+.empty{text-align:center;padding:18px;color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="pole" aria-hidden="true"></div>
+  <div class="top">
+    <div><h1 id="title">Mon carnet de pole</h1><p id="sub">Figures, entraînements et chorés</p></div>
+    <svg class="ring" id="ring" viewBox="0 0 100 100" aria-label="Figures maîtrisées"></svg>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-v="f" aria-selected="true">Figures</button>
+    <button role="tab" data-v="e" aria-selected="false">Séances</button>
+    <button role="tab" data-v="c" aria-selected="false">Chorés</button>
+    <button role="tab" data-v="r" aria-selected="false">Réglages</button>
+  </nav>
+</header>
+<main>
+  <section id="v-f">
+    <div class="panel">
+      <h2>Ma progression</h2>
+      <div class="cats" id="cats"></div>
+      <div class="legend"><span>Maîtrisées</span><span class="h">En cours</span></div>
+    </div>
+    <input type="search" id="q" placeholder="Chercher une figure" aria-label="Chercher une figure">
+    <div class="chips" id="fc"></div>
+    <div class="chips" id="fs"></div>
+    <ul class="fig" id="figs"></ul>
+    <div class="panel" style="margin-top:16px">
+      <h2>Ajouter une figure</h2>
+      <label for="n-name">Nom</label><input type="text" id="n-name" placeholder="Par exemple : Twisted grip spin">
+      <div class="two">
+        <div><label for="n-cat">Famille</label><select id="n-cat"></select></div>
+        <div><label for="n-lv">Niveau</label><select id="n-lv"><option value="1">Débutant</option><option value="2">Intermédiaire</option><option value="3">Avancé</option></select></div>
+      </div>
+      <p><button class="btn main" id="n-add">Ajouter</button></p>
+    </div>
+  </section>
+
+  <section id="v-e" hidden>
+    <div class="panel">
+      <h2>Nouvel entraînement</h2>
+      <div class="two">
+        <div><label for="e-date">Date</label><input type="date" id="e-date"></div>
+        <div><label for="e-min">Durée (minutes)</label><input type="number" id="e-min" min="5" step="5" value="60" inputmode="numeric"></div>
+      </div>
+      <label>Ressenti</label>
+      <div class="chips" id="e-mood"></div>
+      <label for="e-fig">Figures travaillées</label>
+      <select id="e-fig"><option value="">Ajouter une figure…</option></select>
+      <div class="chips" id="e-figs"></div>
+      <label for="e-note">Notes</label>
+      <textarea id="e-note" placeholder="Ce qui a marché, ce qui coince, une sensation…"></textarea>
+      <p><button class="btn main" id="e-save">Enregistrer l'entraînement</button></p>
+    </div>
+    <div class="panel">
+      <h2>Mes entraînements</h2>
+      <div class="stats" id="e-stats"></div>
+      <ul class="log" id="e-log"></ul>
+    </div>
+  </section>
+
+  <section id="v-c" hidden>
+    <div class="panel">
+      <h2>Nouvelle choré</h2>
+      <div class="two">
+        <div><label for="c-name">Nom</label><input type="text" id="c-name" placeholder="Par exemple : Combo du jeudi"></div>
+        <div><label for="c-music">Musique</label><input type="text" id="c-music" placeholder="Titre et artiste"></div>
+      </div>
+      <p><button class="btn main" id="c-new">Créer</button></p>
+    </div>
+    <div id="c-list"></div>
+  </section>
+
+  <section id="v-r" hidden>
+    <div class="panel">
+      <h2>Personnaliser</h2>
+      <label for="r-name">Prénom</label><input type="text" id="r-name" placeholder="Pour afficher « Le carnet de pole de … »">
+      <label>Couleur</label>
+      <div class="sw" id="r-sw"></div>
+      <label for="r-col">Ou une couleur au choix</label><input type="color" id="r-col" style="width:64px;height:44px;border:0;background:none;padding:0">
+    </div>
+    <div class="panel">
+      <h2>Sauvegarde</h2>
+      <p class="mute">Tout est gardé dans ce téléphone uniquement. Copie la sauvegarde de temps en temps et garde-la dans une note ou un mail.</p>
+      <button class="btn main" id="r-copy">Copier la sauvegarde</button>
+      <label for="r-imp">Restaurer une sauvegarde</label>
+      <textarea id="r-imp" placeholder="Colle ici le texte de la sauvegarde"></textarea>
+      <p><button class="btn" id="r-restore">Restaurer</button></p>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const KEY='carnet-pole-v1';
+const CATS=[['spin','Spins'],['climb','Montées et assises'],['inv','Inversions'],['pose','Figures'],['trans','Transitions'],['floor','Floorwork']];
+const CN=Object.fromEntries(CATS);
+const LV=['','Débutant','Intermédiaire','Avancé'];
+const ST=['À apprendre','En cours','Maîtrisée'];
+const MOODS=['Difficile','Moyen','Bien','Super','Au top'];
+const COLORS=['#b3175f','#7a1f3d','#d2475f','#6b3fa0','#1f6f78','#1d1418'];
+const SEED=[
+ ['spin','Fireman spin',1],['spin','Chair spin',1],['spin','Front hook spin',1],['spin','Back hook spin',1],['spin','Carousel spin',1],['spin','Pirouette',1],['spin','Attitude spin',2],['spin','Corkscrew',2],
+ ['climb','Montée de base',1],['climb','Pole sit',1],['climb','Crucifix',2],['climb','Cross knee release',2],
+ ['inv','Inversion de base',2],['inv','Outside leg hang',2],['inv','Inside leg hang',2],['inv','Gemini',2],['inv','Scorpio',2],['inv','Superman',2],['inv','Butterfly',3],['inv','Shoulder mount',3],['inv','Ayesha',3],['inv','Jade split',3],['inv','Brass monkey',3],['inv','Handspring',3],['inv','Iron X',3],
+ ['pose','Cupid',2],['pose','Allegra',3],['pose','Bird of paradise',2],
+ ['trans','Body wave',1],['trans','Chopper',2],
+ ['floor','Body roll',1],['floor','Shoulder roll',1],['floor','Grand écart au sol',2]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long'})};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.figs))S={name:'',c1:COLORS[0],figs:SEED.map(([c,n,l])=>({id:uid(),c,n,l,s:0,note:''})),train:[],combos:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
+const fig=id=>S.figs.find(f=>f.id===id);
+let view='f',fc='all',fs='all',open=null,draft={mood:2,figs:[]};
+
+function look(){
+  const c=S.c1||COLORS[0];const r=document.documentElement.style;r.setProperty('--c1',c);
+  const n=parseInt(c.slice(1),16),L=(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255;r.setProperty('--on1',L>0.62?'#111':'#fff');
+  document.querySelector('meta[name=theme-color]').content=c;
+  $('title').textContent=S.name?`Le carnet de pole de ${S.name}`:'Mon carnet de pole';
+  const t=S.figs.length,m=S.figs.filter(f=>f.s===2).length,p=t?m/t:0,C=2*Math.PI*42;
+  $('ring').innerHTML=`<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="8"/>
+   ${p?`<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 50 50)"/>`:''}
+   <text x="50" y="55">${m}</text><text class="s" x="50" y="71">sur ${t}</text>`;
+  $('sub').textContent=m?`${m} figure${m>1?'s':''} maîtrisée${m>1?'s':''} · ${S.train.length} entraînement${S.train.length>1?'s':''}`:'Figures, entraînements et chorés';
+}
+
+function renderF(){
+  $('cats').innerHTML=CATS.map(([id,n])=>{const a=S.figs.filter(f=>f.c===id),t=a.length||1,m=a.filter(f=>f.s===2).length,h=a.filter(f=>f.s===1).length;
+    return `<div class="cat"><span>${n}</span><i><span style="width:${100*m/t}%"></span><span class="h" style="width:${100*h/t}%"></span></i><em>${m}/${a.length}</em></div>`}).join('');
+  $('fc').innerHTML=[['all','Toutes']].concat(CATS).map(([id,n])=>`<button data-c="${id}" aria-pressed="${fc===id}">${n}</button>`).join('');
+  $('fs').innerHTML=[['all','Tous les statuts'],['0',ST[0]],['1',ST[1]],['2','Maîtrisées'],['fav','Favorites']].map(([id,n])=>`<button data-s="${id}" aria-pressed="${fs===id}">${n}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const list=S.figs.filter(f=>(fc==='all'||f.c===fc)&&(fs==='all'||(fs==='fav'?f.fav:String(f.s)===fs))&&(!q||f.n.toLowerCase().includes(q)))
+    .sort((a,b)=>CATS.findIndex(c=>c[0]===a.c)-CATS.findIndex(c=>c[0]===b.c)||a.l-b.l||a.n.localeCompare(b.n));
+  $('figs').innerHTML=list.length?list.map(f=>`<li class="s${f.s}" data-id="${f.id}">
+    <div class="fh"><div><b>${f.fav?'★ ':''}${esc(f.n)}</b><small>${CN[f.c]} · ${LV[f.l]}${f.note?' · note':''}</small></div>
+    <div class="seg">${ST.map((t,i)=>`<button data-st="${i}" class="${i===1?'m':''}" aria-pressed="${f.s===i}">${i===0?'À faire':i===1?'En cours':'Maîtrisée'}</button>`).join('')}</div></div>
+    ${open===f.id?`<div class="more"><label for="note-${f.id}">Notes</label><textarea id="note-${f.id}" data-note placeholder="Prise de main, côté, conseils de la prof…">${esc(f.note||'')}</textarea>
+      <div class="row"><button class="btn" data-fav>${f.fav?'Retirer des favorites':'Ajouter aux favorites'}</button><button class="btn" data-del>Supprimer</button></div>
+      ${f.done?`<p class="mute">Maîtrisée le ${esc(fdate(f.done))}</p>`:''}</div>`:''}
+    <button class="link" data-open>${open===f.id?'Fermer':'Notes et options'}</button></li>`).join(''):'<li class="empty">Aucune figure ne correspond.</li>';
+  $('n-cat').innerHTML=CATS.map(([id,n])=>`<option value="${id}">${n}</option>`).join('');
+}
+
+function renderE(){
+  $('e-date').value=$('e-date').value||today();
+  $('e-mood').innerHTML=MOODS.map((m,i)=>`<button data-m="${i}" aria-pressed="${draft.mood===i}">${m}</button>`).join('');
+  const opts=S.figs.filter(f=>!draft.figs.includes(f.id)).sort((a,b)=>a.s===1?-1:b.s===1?1:a.n.localeCompare(b.n));
+  $('e-fig').innerHTML='<option value="">Ajouter une figure…</option>'+opts.map(f=>`<option value="${f.id}">${esc(f.n)}${f.s===1?' (en cours)':''}</option>`).join('');
+  $('e-figs').innerHTML=draft.figs.map(id=>`<button data-rm="${id}" aria-pressed="true" aria-label="Retirer ${esc(fig(id)?.n||'')}">${esc(fig(id)?.n||'?')} ×</button>`).join('');
+  const now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const month=S.train.filter(t=>t.date.startsWith(ym)),mins=S.train.reduce((a,t)=>a+(+t.min||0),0);
+  $('e-stats').innerHTML=`<div><b>${month.length}</b><span class="mute">ce mois-ci</span></div><div><b>${Math.floor(mins/60)}h${String(mins%60).padStart(2,'0')}</b><span class="mute">au total</span></div><div><b>${S.train.length}</b><span class="mute">entraînements</span></div>`;
+  const L=[...S.train].sort((a,b)=>b.date.localeCompare(a.date));
+  $('e-log').innerHTML=L.length?L.map(t=>`<li><div><b>${esc(fdate(t.date))}</b> · ${esc(t.min)} min · ${MOODS[t.mood]}<br>
+    ${t.figs.length?`<small>${t.figs.map(id=>esc(fig(id)?.n||'figure supprimée')).join(', ')}</small><br>`:''}${t.note?`<small>${esc(t.note)}</small>`:''}</div>
+    <button class="x" data-del="${t.id}" aria-label="Supprimer">×</button></li>`).join(''):'<li class="empty">Pas encore d\'entraînement noté.</li>';
+}
+
+function renderC(){
+  $('c-list').innerHTML=S.combos.length?S.combos.map(c=>`<div class="panel" data-cid="${c.id}"><div class="row" style="justify-content:space-between"><div><h2>${esc(c.name)}</h2>${c.music?`<p class="mute" style="margin:0">Musique : ${esc(c.music)}</p>`:''}</div><button class="x" data-cdel aria-label="Supprimer la choré">×</button></div>
+    <ol class="steps">${c.steps.map((id,i)=>`<li><span>${esc(fig(id)?.n||'figure supprimée')}</span><span class="ctl"><button data-up="${i}" aria-label="Monter">↑</button><button data-dn="${i}" aria-label="Descendre">↓</button><button data-rm="${i}" aria-label="Retirer">×</button></span></li>`).join('')}</ol>
+    ${c.steps.length?'':'<p class="mute">Ajoute les figures dans l\'ordre de l\'enchaînement.</p>'}
+    <label for="add-${c.id}">Ajouter une figure</label><select id="add-${c.id}" data-add><option value="">Choisir…</option>${[...S.figs].sort((a,b)=>a.n.localeCompare(b.n)).map(f=>`<option value="${f.id}">${esc(f.n)}</option>`).join('')}</select></div>`).join('')
+    :'<div class="panel empty">Crée ta première choré : donne-lui un nom, puis ajoute les figures dans l\'ordre.</div>';
+}
+
+function renderR(){
+  $('r-name').value=S.name||'';$('r-col').value=S.c1;
+  $('r-sw').innerHTML=COLORS.map(c=>`<button data-col="${c}" style="background:${c}" aria-pressed="${S.c1===c}" aria-label="Couleur ${c}"></button>`).join('');
+}
+
+function render(){look();for(const v of['f','e','c','r'])$('v-'+v).hidden=view!==v;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  ({f:renderF,e:renderE,c:renderC,r:renderR})[view]();}
+
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render();scrollTo(0,0)}});
+$('q').addEventListener('input',renderF);
+$('fc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){fc=b.dataset.c;renderF()}});
+$('fs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){fs=b.dataset.s;renderF()}});
+$('figs').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li)return;const f=fig(li.dataset.id);
+  const st=e.target.closest('[data-st]');
+  if(st){const s=+st.dataset.st;if(s===2&&f.s!==2){f.done=today();toast(`Bravo ! ${f.n} maîtrisée`)}if(s!==2)delete f.done;f.s=s;save();renderF();look();return}
+  if(e.target.closest('[data-open]')){open=open===f.id?null:f.id;renderF();return}
+  if(e.target.closest('[data-fav]')){f.fav=!f.fav;save();renderF();return}
+  const d=e.target.closest('[data-del]');
+  if(d){if(d.dataset.c!=='1'){d.dataset.c='1';d.textContent='Confirmer la suppression';return}
+    S.figs=S.figs.filter(x=>x.id!==f.id);open=null;save();renderF();look();toast('Figure supprimée')}});
+$('figs').addEventListener('input',e=>{if(e.target.matches('[data-note]')){const f=fig(e.target.closest('li').dataset.id);f.note=e.target.value;save()}});
+$('n-add').onclick=()=>{const n=$('n-name').value.trim();if(!n){$('n-name').focus();return}
+  S.figs.push({id:uid(),c:$('n-cat').value,l:+$('n-lv').value,n,s:0,note:''});save();$('n-name').value='';fc=$('n-cat').value;fs='all';renderF();look();toast(`${n} ajoutée`)};
+
+$('e-mood').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){draft.mood=+b.dataset.m;renderE()}});
+$('e-fig').addEventListener('change',e=>{if(e.target.value){draft.figs.push(e.target.value);renderE()}});
+$('e-figs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){draft.figs=draft.figs.filter(x=>x!==b.dataset.rm);renderE()}});
+$('e-save').onclick=()=>{const date=$('e-date').value||today();
+  S.train.push({id:uid(),date,min:Math.max(0,parseInt($('e-min').value)||0),mood:draft.mood,figs:draft.figs.slice(),note:$('e-note').value.trim()});
+  for(const id of draft.figs){const f=fig(id);if(f&&f.s===0)f.s=1}
+  save();draft={mood:2,figs:[]};$('e-note').value='';$('e-date').value=today();renderE();look();toast('Entraînement enregistré')};
+$('e-log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sûr ?';b.style.fontSize='14px';return}
+  S.train=S.train.filter(t=>t.id!==b.dataset.del);save();renderE();look()});
+
+$('c-new').onclick=()=>{const name=$('c-name').value.trim()||'Ma choré';S.combos.unshift({id:uid(),name,music:$('c-music').value.trim(),steps:[]});
+  $('c-name').value='';$('c-music').value='';save();renderC();toast('Choré créée : ajoute des figures')};
+$('c-list').addEventListener('click',e=>{const p=e.target.closest('[data-cid]');if(!p)return;const c=S.combos.find(x=>x.id===p.dataset.cid);
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cdel!==undefined){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sûr ?';b.style.fontSize='14px';return}S.combos=S.combos.filter(x=>x!==c)}
+  else if(b.dataset.up){const i=+b.dataset.up;if(i>0)[c.steps[i-1],c.steps[i]]=[c.steps[i],c.steps[i-1]]}
+  else if(b.dataset.dn){const i=+b.dataset.dn;if(i<c.steps.length-1)[c.steps[i+1],c.steps[i]]=[c.steps[i],c.steps[i+1]]}
+  else if(b.dataset.rm){c.steps.splice(+b.dataset.rm,1)}else return;
+  save();renderC()});
+$('c-list').addEventListener('change',e=>{if(!e.target.matches('[data-add]')||!e.target.value)return;const c=S.combos.find(x=>x.id===e.target.closest('[data-cid]').dataset.cid);
+  c.steps.push(e.target.value);save();renderC()});
+
+$('r-name').addEventListener('input',e=>{S.name=e.target.value.trim();save();look()});
+$('r-sw').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b){S.c1=b.dataset.col;save();render()}});
+$('r-col').addEventListener('input',e=>{S.c1=e.target.value;save();look();renderR()});
+$('r-copy').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Sauvegarde copiée')}catch(e){$('r-imp').value=t;$('r-imp').select();toast('Copie le texte affiché dans le cadre')}};
+$('r-restore').onclick=()=>{try{const d=JSON.parse($('r-imp').value);if(!Array.isArray(d.figs)||!Array.isArray(d.train))throw 0;d.combos=d.combos||[];S=d;save();$('r-imp').value='';render();toast('Sauvegarde restaurée')}catch(e){toast('Ce texte n\'est pas une sauvegarde valide')}};
+
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
