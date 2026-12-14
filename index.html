@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Carnet de pole</title>
 <meta name="claude:search" content="Carnet de pole dance : une liste de figures (spins, inversions, montées…) à marquer à apprendre, en cours ou maîtrisées, un journal des entraînements et un créateur d'enchaînements. Couleurs framboise et blanc, titres élégants. Ressemble à un tracker de progression ou un carnet d'entraînement sportif. Une fois installée sur l'écran d'accueil, elle marche sans réseau.">
-<meta name="theme-color" content="#b3175f">
+<meta name="theme-color" content="#d1357a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--c1:#b3175f;--on1:#fff;--bg:light-dark(#ffffff,#150d11);--ink:light-dark(#1d1418,#f6eef1);--mute:light-dark(#6d5f65,#b3a3aa);--line:light-dark(#efe3e8,#33242b);--card:light-dark(#fbf3f6,#21151b);--tint:light-dark(#f8dbe7,#3a1d2a)}
+:root{color-scheme:light dark;--c1:#d1357a;--on1:#fff;--bg:light-dark(#ffffff,#150d11);--ink:light-dark(#1d1418,#f6eef1);--mute:light-dark(#6d5f65,#b3a3aa);--line:light-dark(#efe3e8,#33242b);--card:light-dark(#fbf3f6,#21151b);--tint:light-dark(#f8dbe7,#3a1d2a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1418;--mute:#6d5f65;--line:#efe3e8;--card:#fbf3f6;--tint:#f8dbe7}}
 *{box-sizing:border-box;min-width:0}
@@ -193,7 +193,7 @@ const CN=Object.fromEntries(CATS);
 const LV=['','Débutant','Intermédiaire','Avancé'];
 const ST=['À apprendre','En cours','Maîtrisée'];
 const MOODS=['Difficile','Moyen','Bien','Super','Au top'];
-const COLORS=['#b3175f','#7a1f3d','#d2475f','#6b3fa0','#1f6f78','#1d1418'];
+const COLORS=['#d1357a','#b3175f','#7a1f3d','#6b3fa0','#1f6f78','#1d1418'];
 const SEED=[
  ['spin','Fireman spin',1],['spin','Chair spin',1],['spin','Front hook spin',1],['spin','Back hook spin',1],['spin','Carousel spin',1],['spin','Pirouette',1],['spin','Attitude spin',2],['spin','Corkscrew',2],
  ['climb','Montée de base',1],['climb','Pole sit',1],['climb','Crucifix',2],['climb','Cross knee release',2],
@@ -209,6 +209,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const fdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long'})};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.figs))S={name:'',c1:COLORS[0],figs:SEED.map(([c,n,l])=>({id:uid(),c,n,l,s:0,note:''})),train:[],combos:[]};
+if(S.c1==='#b3175f'&&!S.c1set)S.c1=COLORS[0];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
 const fig=id=>S.figs.find(f=>f.id===id);
@@ -316,8 +317,8 @@ $('c-list').addEventListener('change',e=>{if(!e.target.matches('[data-add]')||!e
   c.steps.push(e.target.value);save();renderC()});
 
 $('r-name').addEventListener('input',e=>{S.name=e.target.value.trim();save();look()});
-$('r-sw').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b){S.c1=b.dataset.col;save();render()}});
-$('r-col').addEventListener('input',e=>{S.c1=e.target.value;save();look();renderR()});
+$('r-sw').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b){S.c1=b.dataset.col;S.c1set=1;save();render()}});
+$('r-col').addEventListener('input',e=>{S.c1=e.target.value;S.c1set=1;save();look();renderR()});
 $('r-copy').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Sauvegarde copiée')}catch(e){$('r-imp').value=t;$('r-imp').select();toast('Copie le texte affiché dans le cadre')}};
 $('r-restore').onclick=()=>{try{const d=JSON.parse($('r-imp').value);if(!Array.isArray(d.figs)||!Array.isArray(d.train))throw 0;d.combos=d.combos||[];S=d;save();$('r-imp').value='';render();toast('Sauvegarde restaurée')}catch(e){toast('Ce texte n\'est pas une sauvegarde valide')}};
 
